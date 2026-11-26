@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Flights | SkyWings Airlines</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo font-aviation">
+        <i class="fa-solid fa-plane-departure"></i>
+        <span>Sky<span class="accent">Wings</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="flights.html" class="nav-link active">Flights</a>
+        <a href="my-bookings.html" class="nav-link">My Bookings</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-auth"></div>
+
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Search Route Bar -->
+    <div class="search-header-bar">
+      <div class="container">
+        <div class="search-summary-wrap">
+          <div class="route-summary">
+            <div class="route-badge font-aviation" id="searchRouteSummary">
+              <span>JFK</span>
+              <i class="fa-solid fa-plane"></i>
+              <span>LHR</span>
+            </div>
+            <div class="route-meta" id="searchMetaSummary">
+              Date: Tomorrow • 1 Passenger • Economy
+            </div>
+          </div>
+
+          <div>
+            <a href="index.html" class="btn btn-outline-white btn-sm">
+              <i class="fa-solid fa-pen-to-square"></i> Modify Search
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Results & Filter Layout -->
+    <div class="container">
+      <div class="flights-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+          <div class="filter-header">
+            <h3 style="font-size:1.1rem; color:var(--primary-navy); display:flex; align-items:center; gap:0.5rem;">
+              <i class="fa-solid fa-sliders text-sky"></i> Filter Results
+            </h3>
+            <button type="button" onclick="resetFilters()" style="font-size:0.8rem; color:var(--accent-sky); font-weight:600;">
+              Reset
+            </button>
+          </div>
+
+          <form id="filterForm">
+            <!-- Max Price Slider -->
+            <div class="filter-group">
+              <div class="filter-title">
+                <span>Max Price</span>
+                <span id="priceRangeVal" class="text-sky" style="font-size:0.95rem; font-weight:800;">$1,500</span>
+              </div>
+              <div class="range-slider-wrap">
+                <input type="range" id="priceRange" min="200" max="2500" step="25" value="1500">
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                  <span>$200</span>
+                  <span>$2,500</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stops -->
+            <div class="filter-group">
+              <div class="filter-title">Flight Stops</div>
+              <label class="filter-checkbox">
+                <input type="checkbox" name="stops" value="direct">
+                <span>Non-Stop Direct Only</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" name="stops" value="1stop">
+                <span>1 Stop Transit</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" name="stops" value="2stop">
+                <span>2+ Stops</span>
+              </label>
+            </div>
+
+            <!-- Airlines -->
+            <div class="filter-group">
+              <div class="filter-title">Airlines</div>
+              <div id="airlineFilterContainer">
+                <!-- Dynamically populated from backend flights -->
+              </div>
+            </div>
+
+            <!-- Cabin Class -->
+            <div class="filter-group">
+              <div class="filter-title">Cabin Class</div>
+              <select class="form-control" id="cabinFilter" style="padding:0.5rem; font-size:0.85rem;">
+                <option value="all">All Available Classes</option>
+                <option value="Economy">Economy</option>
+                <option value="Business">Business Class</option>
+                <option value="First">First Class Suites</option>
+              </select>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Flights Content Area -->
+        <section>
+          <!-- Toolbar -->
+          <div class="results-toolbar">
+            <div style="font-weight:700; color:var(--primary-navy);" id="resultsCount">
+              Searching flights...
+            </div>
+
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <label for="sortSelect" style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Sort By:</label>
+              <select id="sortSelect" class="form-control" style="width:auto; padding:0.4rem 0.8rem; font-size:0.85rem;">
+                <option value="cheapest">Cheapest First</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="duration">Fastest Duration</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Flights Container -->
+          <div id="flightResultsList">
+            <!-- Rendered by flights.js via GET /api/flights -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <div>&copy; 2026 SkyWings Flight Reservation System. All flight data served via REST API.</div>
+      <div><a href="index.html">Back to Search</a></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/flights.js"></script>
+</body>
+</html>

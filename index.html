@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyWings Airlines | Premium Flight Reservation System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo font-aviation">
+        <i class="fa-solid fa-plane-departure"></i>
+        <span>Sky<span class="accent">Wings</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="flights.html" class="nav-link">Flights</a>
+        <a href="my-bookings.html" class="nav-link">My Bookings</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-auth">
+        <!-- Rendered dynamically via common.js based on auth state -->
+      </div>
+
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container" style="position:relative; z-index:10;">
+        <div class="hero-badge">
+          <i class="fa-solid fa-award"></i> World's 5-Star Certified Global Airline Network
+        </div>
+        <h1 class="hero-title font-aviation">Fly Beyond Horizons With Pure Luxury & Comfort</h1>
+        <p class="hero-subtitle">
+          Experience seamless global reservations across 1,200+ destinations worldwide. Real-time availability, flexible booking, and award-winning in-flight service.
+        </p>
+      </div>
+    </section>
+
+    <!-- Flight Search Widget Card -->
+    <section class="container" style="position:relative; z-index:25;">
+      <div class="search-widget-card">
+        <!-- Trip Type Selector -->
+        <div class="trip-type-selector">
+          <label class="radio-pill">
+            <input type="radio" name="tripType" value="roundTrip" checked id="tripRound">
+            <span>Round Trip</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="tripType" value="oneWay" id="tripOneWay">
+            <span>One Way</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="tripType" value="multiCity" id="tripMulti">
+            <span>Multi-City</span>
+          </label>
+        </div>
+
+        <!-- Search Form Grid -->
+        <form id="heroFlightSearchForm">
+          <div class="search-grid">
+            <!-- From -->
+            <div class="input-box">
+              <label><i class="fa-solid fa-plane-departure text-sky"></i> From</label>
+              <input type="text" id="originInput" name="from" placeholder="e.g. JFK or New York" value="JFK" required>
+            </div>
+
+            <!-- Swap Button -->
+            <button type="button" class="swap-btn" id="swapAirportsBtn" title="Swap Origins">
+              <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            </button>
+
+            <!-- To -->
+            <div class="input-box">
+              <label><i class="fa-solid fa-plane-arrival text-sky"></i> To</label>
+              <input type="text" id="destinationInput" name="to" placeholder="e.g. LHR or London" value="LHR" required>
+            </div>
+
+            <!-- Depart Date -->
+            <div class="input-box">
+              <label><i class="fa-solid fa-calendar-days text-sky"></i> Departure</label>
+              <input type="date" id="departDateInput" name="depart" required>
+            </div>
+
+            <!-- Return Date -->
+            <div class="input-box" id="returnDateBox">
+              <label><i class="fa-solid fa-calendar-check text-sky"></i> Return</label>
+              <input type="date" id="returnDateInput" name="return">
+            </div>
+
+            <!-- Passengers & Class -->
+            <div class="input-box">
+              <label><i class="fa-solid fa-user-group text-sky"></i> Passengers</label>
+              <select id="passengerSelect" name="passengers">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5+ Group</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary search-btn">
+              <i class="fa-solid fa-magnifying-glass"></i> Search Flights
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Global Aviation Stats Ribbon -->
+    <section class="stats-ribbon" style="margin-top: 5rem;">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3 class="font-aviation">450+</h3>
+            <p>Partner Airlines</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="font-aviation">1,200+</h3>
+            <p>Global Destinations</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="font-aviation">99.8%</h3>
+            <p>On-Time Reliability</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="font-aviation">24/7</h3>
+            <p>Concierge Aviation Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Destinations Section -->
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Top Travel Choices</div>
+          <h2 class="section-title font-aviation">Explore Popular Destinations</h2>
+          <p class="section-desc">Hand-picked iconic getaways with exclusive seasonal discounts and flexible flight rescheduling.</p>
+        </div>
+
+        <div class="destinations-grid">
+          <!-- Card 1: London -->
+          <div class="destination-card">
+            <div class="destination-img-wrap">
+              <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80" alt="London Heathrow">
+              <div class="destination-price-tag">From $520</div>
+            </div>
+            <div class="destination-body">
+              <div class="destination-city">London, United Kingdom</div>
+              <div class="destination-country">Heathrow Airport (LHR)</div>
+              <div class="destination-action">
+                <span class="badge badge-sky"><i class="fa-solid fa-clock"></i> 7h 15m Non-Stop</span>
+                <a href="flights.html?from=JFK&to=LHR" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Dubai -->
+          <div class="destination-card">
+            <div class="destination-img-wrap">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&q=80" alt="Dubai International">
+              <div class="destination-price-tag">From $780</div>
+            </div>
+            <div class="destination-body">
+              <div class="destination-city">Dubai, United Arab Emirates</div>
+              <div class="destination-country">Dubai International (DXB)</div>
+              <div class="destination-action">
+                <span class="badge badge-sky"><i class="fa-solid fa-clock"></i> 12h 30m Direct</span>
+                <a href="flights.html?from=JFK&to=DXB" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Tokyo -->
+          <div class="destination-card">
+            <div class="destination-img-wrap">
+              <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80" alt="Tokyo Haneda">
+              <div class="destination-price-tag">From $610</div>
+            </div>
+            <div class="destination-body">
+              <div class="destination-city">Tokyo, Japan</div>
+              <div class="destination-country">Haneda Airport (HND)</div>
+              <div class="destination-action">
+                <span class="badge badge-sky"><i class="fa-solid fa-clock"></i> 11h 35m Direct</span>
+                <a href="flights.html?from=LAX&to=HND" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Paris -->
+          <div class="destination-card">
+            <div class="destination-img-wrap">
+              <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80" alt="Paris CDG">
+              <div class="destination-price-tag">From $495</div>
+            </div>
+            <div class="destination-body">
+              <div class="destination-city">Paris, France</div>
+              <div class="destination-country">Charles de Gaulle (CDG)</div>
+              <div class="destination-action">
+                <span class="badge badge-sky"><i class="fa-solid fa-clock"></i> 7h 05m Non-Stop</span>
+                <a href="flights.html?from=JFK&to=CDG" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Excellence in the Skies</div>
+          <h2 class="section-title font-aviation">Why Choose SkyWings</h2>
+          <p class="section-desc">Designed for modern travelers who value punctuality, comfort, transparency, and superior aviation technology.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="feature-title">Guaranteed Best Fares</h3>
+            <p class="feature-desc">Zero hidden booking surcharges. Transparent breakdowns of airline taxes, airport fees, and checked luggage.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fa-solid fa-chair"></i>
+            </div>
+            <h3 class="feature-title">Interactive Seat Map</h3>
+            <p class="feature-desc">Select your exact seat on realistic 3D airplane cabin layouts with live occupied and window seat indicators.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fa-solid fa-ticket"></i>
+            </div>
+            <h3 class="feature-title">Instant E-Tickets</h3>
+            <p class="feature-desc">Receive digital boarding passes immediately with printable barcodes, terminal guidance, and gate tracking.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fa-solid fa-rotate-left"></i>
+            </div>
+            <h3 class="feature-title">Flexible Cancellations</h3>
+            <p class="feature-desc">Manage or cancel reservations in 1-click through your traveler dashboard with seamless simulated refunds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo font-aviation">
+            <i class="fa-solid fa-plane-departure text-sky"></i>
+            <span>SkyWings Airlines</span>
+          </a>
+          <p class="footer-about">
+            A premier academic flight reservation system built for high-performance university software engineering demonstrations. Powered by modern vanilla web technologies and RESTful APIs.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="footer-social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Flight Services</h4>
+          <ul class="footer-nav-list">
+            <li><a href="flights.html">Search Scheduled Flights</a></li>
+            <li><a href="my-bookings.html">Manage Bookings</a></li>
+            <li><a href="flights.html?cabin=Business">Business Class Suites</a></li>
+            <li><a href="flights.html?cabin=First">First Class Cabins</a></li>
+            <li><a href="dashboard.html">Frequent Flyer Club</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Portals</h4>
+          <ul class="footer-nav-list">
+            <li><a href="login.html">Traveler Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="dashboard.html">Passenger Dashboard</a></li>
+            <li><a href="admin.html">Admin Operations</a></li>
+            <li><a href="my-bookings.html">Download E-Tickets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Aviation Inquiries</h4>
+          <ul class="footer-nav-list">
+            <li style="color:#94a3b8;"><i class="fa-solid fa-location-dot text-sky" style="width:20px;"></i> Terminal 4, World Aviation Way</li>
+            <li style="color:#94a3b8;"><i class="fa-solid fa-phone text-sky" style="width:20px;"></i> +1 (800) 555-SKYWINGS</li>
+            <li style="color:#94a3b8;"><i class="fa-solid fa-envelope text-sky" style="width:20px;"></i> reservations@skywings.aero</li>
+            <li style="color:#94a3b8;"><i class="fa-solid fa-clock text-sky" style="width:20px;"></i> 24/7 Operations Control</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 SkyWings Flight Reservation System. University Project Development.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Conditions of Carriage</a>
+          <a href="#">Academic License</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default departure date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const departInput = document.getElementById('departDateInput');
+      if (departInput) {
+        departInput.value = tomorrow.toISOString().split('T')[0];
+        departInput.min = new Date().toISOString().split('T')[0];
+      }
+
+      // Return date box toggle
+      const tripOneWay = document.getElementById('tripOneWay');
+      const tripRound = document.getElementById('tripRound');
+      const returnBox = document.getElementById('returnDateBox');
+      const returnInput = document.getElementById('returnDateInput');
+
+      if (tripOneWay && returnBox) {
+        tripOneWay.addEventListener('change', () => {
+          returnBox.style.opacity = '0.4';
+          returnInput.disabled = true;
+        });
+      }
+      if (tripRound && returnBox) {
+        tripRound.addEventListener('change', () => {
+          returnBox.style.opacity = '1';
+          returnInput.disabled = false;
+        });
+      }
+
+      // Swap button
+      document.getElementById('swapAirportsBtn')?.addEventListener('click', () => {
+        const from = document.getElementById('originInput');
+        const to = document.getElementById('destinationInput');
+        if (from && to) {
+          const temp = from.value;
+          from.value = to.value;
+          to.value = temp;
+        }
+      });
+
+      // Search form submit
+      document.getElementById('heroFlightSearchForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const from = encodeURIComponent(document.getElementById('originInput').value.trim());
+        const to = encodeURIComponent(document.getElementById('destinationInput').value.trim());
+        const depart = document.getElementById('departDateInput').value;
+        const returnDate = document.getElementById('returnDateInput').value;
+        const passengers = document.getElementById('passengerSelect').value;
+
+        window.location.href = `flights.html?from=${from}&to=${to}&depart=${depart}&return=${returnDate}&passengers=${passengers}`;
+      });
+    });
+  </script>
+</body>
+</html>

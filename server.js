@@ -1,0 +1,14 @@
+const express=require("express");const cors=require("cors");require("dotenv").config();
+const connectDB=require("./config/db");
+const app=express();app.use(cors());app.use(express.json({limit:"1mb"}));
+app.get("/",(req,res)=>res.json({success:true,message:"Flight Reservation System API is running"}));
+app.get("/api/health",(req,res)=>res.json({success:true,status:"Healthy"}));
+app.use("/api/auth",require("./routes/authRoutes"));
+app.use("/api/flights",require("./routes/flightRoutes"));
+app.use("/api/bookings",require("./routes/bookingRoutes"));
+app.use("/api/payments",require("./routes/paymentRoutes"));
+app.use("/api/reviews",require("./routes/reviewRoutes"));
+app.use((req,res)=>res.status(404).json({success:false,message:"Route not found"}));
+app.use((err,req,res,next)=>{console.error(err);if(err.code===11000)return res.status(409).json({success:false,message:"Duplicate value already exists"});if(err.name==="ValidationError"||err.name==="CastError")return res.status(400).json({success:false,message:err.message});res.status(err.status||500).json({success:false,message:err.message||"Internal server error"});});
+const start=async()=>{try{await connectDB();const port=process.env.PORT||5000;app.listen(port,()=>console.log(`Server running on port ${port}`));}catch(e){console.error("Server startup failed:",e.message);process.exit(1);}};
+start();

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Flight Reservations | SkyWings Airlines</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Print Stylesheet for Official E-Ticket */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableTicket, #printableTicket * {
+        visibility: visible;
+      }
+      #printableTicket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+      }
+      .modal-backdrop {
+        background: transparent !important;
+        position: static !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo font-aviation">
+        <i class="fa-solid fa-plane-departure"></i>
+        <span>Sky<span class="accent">Wings</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="flights.html" class="nav-link">Flights</a>
+        <a href="my-bookings.html" class="nav-link active">My Bookings</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-auth"></div>
+
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+      <!-- Title & Search Toolbar -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1.25rem;">
+        <div>
+          <h1 class="font-aviation" style="font-size:2.2rem; color:var(--primary-navy);">My Flight Reservations</h1>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Review, download electronic boarding passes, or manage cancellations</p>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <div class="input-box" style="padding:0.4rem 0.85rem; width:260px;">
+            <input type="text" id="bookingSearchInput" placeholder="Search by PNR or City...">
+          </div>
+          <a href="flights.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-plus"></i> New Flight
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div style="display:flex; gap:0.5rem; margin-bottom:2rem; border-bottom:1px solid var(--border-light); padding-bottom:0.75rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm booking-tab-btn active" data-status="ALL">
+          All Bookings
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm booking-tab-btn" data-status="UPCOMING">
+          <i class="fa-solid fa-plane-departure text-sky"></i> Upcoming
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm booking-tab-btn" data-status="COMPLETED">
+          <i class="fa-solid fa-circle-check text-success"></i> Completed
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm booking-tab-btn" data-status="CANCELLED">
+          <i class="fa-solid fa-ban text-danger"></i> Cancelled
+        </button>
+      </div>
+
+      <!-- Bookings Cards Container -->
+      <div id="bookingsListContainer">
+        <!-- Rendered by my-bookings.js via GET /api/bookings/my -->
+      </div>
+    </div>
+  </main>
+
+  <!-- High-Fidelity E-Ticket / Boarding Pass Modal -->
+  <div class="modal-backdrop" id="ticketModal">
+    <div class="modal-content" style="max-width: 720px;">
+      <div class="modal-header">
+        <h4 class="modal-title font-aviation">
+          <i class="fa-solid fa-plane-up text-sky"></i> Official Electronic Boarding Pass
+        </h4>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Download PDF
+          </button>
+          <button class="modal-close-btn" onclick="document.getElementById('ticketModal').classList.remove('show')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" style="background:var(--bg-main);" id="ticketContentContainer">
+        <!-- Injected by my-bookings.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <div>&copy; 2026 SkyWings Flight Reservation System. Connected to GET /api/bookings/my &amp; PATCH /api/bookings/:id/cancel.</div>
+      <div><a href="dashboard.html">Back to Dashboard</a></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/my-bookings.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviation Operations Control | SkyWings Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="background-color:#f1f5f9;">
+
+  <!-- Admin Navigation Header -->
+  <header class="site-header" style="background-color: var(--primary-navy-dark);">
+    <div class="container nav-container">
+      <a href="admin.html" class="brand-logo font-aviation">
+        <i class="fa-solid fa-shield-halved text-sky"></i>
+        <span>SkyWings <span class="accent" style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.1em; background:rgba(2,132,199,0.2); padding:0.2rem 0.5rem; border-radius:4px;">Ops Control</span></span>
+      </a>
+
+      <div style="display:flex; align-items:center; gap:1.25rem;">
+        <a href="index.html" class="nav-link" style="font-size:0.85rem;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Passenger Portal
+        </a>
+        <div class="nav-auth"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+      <!-- Title & Action Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <span class="badge badge-navy" style="margin-bottom:0.4rem;"><i class="fa-solid fa-lock"></i> Restricted Executive Access</span>
+          <h1 class="font-aviation" style="font-size:2.2rem; color:var(--primary-navy);">Airline Administration Console</h1>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="openAddFlightModalBtn">
+          <i class="fa-solid fa-plus"></i> Schedule New Flight
+        </button>
+      </div>
+
+      <!-- Real-time Admin Stats Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <div>
+            <div class="metric-value font-aviation" id="metricFlightCount">0</div>
+            <div class="metric-label">Active Scheduled Flights</div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon emerald">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div>
+            <div class="metric-value font-aviation" id="metricUserCount">0</div>
+            <div class="metric-label">Registered Travelers</div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon gold">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+          <div>
+            <div class="metric-value font-aviation" id="metricBookingCount">0</div>
+            <div class="metric-label">Total System Bookings</div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon navy">
+            <i class="fa-solid fa-sack-dollar text-sky"></i>
+          </div>
+          <div>
+            <div class="metric-value font-aviation" id="metricRevenue">$0</div>
+            <div class="metric-label">Simulated Gross Revenue</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs Navigation -->
+      <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border-medium); padding-bottom:0.5rem;">
+        <button type="button" class="btn btn-secondary btn-sm admin-nav-tab active" data-target="flights">
+          <i class="fa-solid fa-plane"></i> Flight Schedules
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm admin-nav-tab" data-target="bookings">
+          <i class="fa-solid fa-book-bookmark"></i> Customer Reservations
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm admin-nav-tab" data-target="users">
+          <i class="fa-solid fa-user-shield"></i> User Directory
+        </button>
+      </div>
+
+      <!-- Section 1: Flight Schedules Management -->
+      <div id="adminSectionFlights">
+        <div class="data-table-card">
+          <div class="table-header">
+            <h3 style="font-size:1.15rem; color:var(--primary-navy);">
+              <i class="fa-solid fa-list-check text-sky"></i> Commercial Flight Inventory
+            </h3>
+            <span style="font-size:0.85rem; color:var(--text-muted);">Manage real-time routes, seat inventories, and base pricing</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Flight No</th>
+                  <th>Airline & Craft</th>
+                  <th>Route & Schedule</th>
+                  <th>Cabin</th>
+                  <th>Base Fare</th>
+                  <th>Seat Inventory</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminFlightsTableBody">
+                <!-- Injected via admin.js from GET /api/flights -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Reservations Management -->
+      <div id="adminSectionBookings" style="display:none;">
+        <div class="data-table-card">
+          <div class="table-header">
+            <h3 style="font-size:1.15rem; color:var(--primary-navy);">
+              <i class="fa-solid fa-receipt text-sky"></i> Global Customer Bookings
+            </h3>
+            <span style="font-size:0.85rem; color:var(--text-muted);">Live database view of passenger tickets and payment records</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>PNR Reference</th>
+                  <th>Passenger(s)</th>
+                  <th>Flight & Route</th>
+                  <th>Departure Date</th>
+                  <th>Fare Paid</th>
+                  <th>Reservation Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsTableBody">
+                <!-- Injected via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: User Accounts Directory -->
+      <div id="adminSectionUsers" style="display:none;">
+        <div class="data-table-card">
+          <div class="table-header">
+            <h3 style="font-size:1.15rem; color:var(--primary-navy);">
+              <i class="fa-solid fa-users-gear text-sky"></i> Registered Accounts
+            </h3>
+            <span style="font-size:0.85rem; color:var(--text-muted);">Role-based access registry (User vs Admin)</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Full Name / ID</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>Role</th>
+                  <th>Registration Date</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody">
+                <!-- Injected via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Flight Modal Dialog -->
+  <div class="modal-backdrop" id="flightFormModal">
+    <div class="modal-content" style="max-width: 650px;">
+      <div class="modal-header">
+        <h4 class="modal-title font-aviation" id="flightModalTitle">Add New Flight Schedule</h4>
+        <button class="modal-close-btn" id="closeFlightModalBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="adminFlightForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalAirline">Airline Operator <span class="text-danger">*</span></label>
+              <input type="text" id="modalAirline" class="form-control" placeholder="e.g. SkyWings Global" required>
+            </div>
+            <div class="form-group">
+              <label for="modalFlightNumber">Flight Code <span class="text-danger">*</span></label>
+              <input type="text" id="modalFlightNumber" class="form-control font-aviation" placeholder="e.g. SW-802" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalFrom">Origin Airport (IATA) <span class="text-danger">*</span></label>
+              <input type="text" id="modalFrom" class="form-control" placeholder="e.g. JFK" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label for="modalFromCity">Origin City</label>
+              <input type="text" id="modalFromCity" class="form-control" placeholder="e.g. New York">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalTo">Destination Airport (IATA) <span class="text-danger">*</span></label>
+              <input type="text" id="modalTo" class="form-control" placeholder="e.g. LHR" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label for="modalToCity">Destination City</label>
+              <input type="text" id="modalToCity" class="form-control" placeholder="e.g. London">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalDepartureTime">Departure Time <span class="text-danger">*</span></label>
+              <input type="datetime-local" id="modalDepartureTime" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="modalArrivalTime">Arrival Time <span class="text-danger">*</span></label>
+              <input type="datetime-local" id="modalArrivalTime" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="modalDuration">Flight Duration <span class="text-danger">*</span></label>
+              <input type="text" id="modalDuration" class="form-control" placeholder="e.g. 7h 15m" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalPrice">Base Ticket Price ($) <span class="text-danger">*</span></label>
+              <input type="number" id="modalPrice" class="form-control" min="50" max="10000" placeholder="e.g. 520" required>
+            </div>
+            <div class="form-group">
+              <label for="modalSeats">Available Seats <span class="text-danger">*</span></label>
+              <input type="number" id="modalSeats" class="form-control" min="1" max="600" placeholder="e.g. 48" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modalAircraft">Aircraft Model</label>
+              <input type="text" id="modalAircraft" class="form-control" placeholder="e.g. Boeing 787-9 Dreamliner">
+            </div>
+            <div class="form-group">
+              <label for="modalCabinClass">Cabin Class</label>
+              <select id="modalCabinClass" class="form-control">
+                <option value="Economy">Economy</option>
+                <option value="Business">Business Class</option>
+                <option value="First">First Class Suites</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelFlightModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveFlightSubmitBtn">
+            <i class="fa-solid fa-floppy-disk"></i> Save Flight Schedule
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <div>&copy; 2026 SkyWings Flight Reservation System. Operations Control Console.</div>
+      <div><a href="index.html">Passenger Portal</a></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

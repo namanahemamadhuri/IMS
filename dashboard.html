@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traveler Dashboard | SkyWings Airlines</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo font-aviation">
+        <i class="fa-solid fa-plane-departure"></i>
+        <span>Sky<span class="accent">Wings</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="flights.html" class="nav-link">Flights</a>
+        <a href="my-bookings.html" class="nav-link">My Bookings</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      </nav>
+
+      <div class="nav-auth"></div>
+
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="dashboard-grid">
+        <!-- Sidebar Navigation & Profile Mini Card -->
+        <aside class="dashboard-sidebar">
+          <div class="user-mini-card">
+            <div class="user-avatar-lg" id="dashUserAvatar">AW</div>
+            <div>
+              <h3 style="font-size:1.15rem; color:var(--primary-navy);" id="dashProfileName">Captain Traveler</h3>
+              <p style="font-size:0.8rem; color:var(--text-muted);" id="dashProfileEmail">traveler@skywings.com</p>
+              <span class="badge badge-sky" style="margin-top:0.35rem;"><i class="fa-solid fa-star"></i> Silver Flyer Member</span>
+            </div>
+          </div>
+
+          <nav class="dash-nav" style="width:100%;">
+            <a href="dashboard.html" class="dash-nav-link active">
+              <i class="fa-solid fa-gauge-high"></i> Dashboard Overview
+            </a>
+            <a href="my-bookings.html" class="dash-nav-link">
+              <i class="fa-solid fa-ticket"></i> My Flight Bookings
+            </a>
+            <a href="flights.html" class="dash-nav-link">
+              <i class="fa-solid fa-magnifying-glass"></i> Search New Flights
+            </a>
+            <a href="#" onclick="alert('Profile updates are synchronized directly through GET /api/auth/profile')" class="dash-nav-link">
+              <i class="fa-solid fa-user-gear"></i> Account Settings
+            </a>
+            <a href="#" onclick="logoutUser()" class="dash-nav-link text-danger">
+              <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+          </nav>
+
+          <!-- Contact card -->
+          <div style="background:var(--bg-subtle); padding:1rem; border-radius:12px; margin-top:2rem; width:100%; font-size:0.8rem;">
+            <div style="font-weight:700; color:var(--primary-navy); margin-bottom:0.25rem;">
+              <i class="fa-solid fa-headset text-sky"></i> Aviation Concierge
+            </div>
+            <div style="color:var(--text-muted);">Priority assistance 24/7 for frequent flyers.</div>
+            <div style="font-weight:600; color:var(--primary-blue); margin-top:0.5rem;">+1 (800) 555-WINGS</div>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <section>
+          <!-- Welcome Banner -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h1 class="font-aviation" style="font-size:2rem; color:var(--primary-navy);">
+                Welcome aboard, <span id="dashWelcomeName" class="text-sky">Traveler</span>!
+              </h1>
+              <p style="color:var(--text-muted); font-size:0.95rem;">Manage your worldwide reservations, review upcoming trips, and track loyalty rewards.</p>
+            </div>
+            <div style="display:flex; gap:0.75rem;">
+              <a href="flights.html" class="btn btn-primary">
+                <i class="fa-solid fa-plane-departure"></i> Book Flight
+              </a>
+              <a href="my-bookings.html" class="btn btn-secondary">
+                <i class="fa-solid fa-ticket"></i> View All Tickets
+              </a>
+            </div>
+          </div>
+
+          <!-- Key Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon">
+                <i class="fa-solid fa-passport"></i>
+              </div>
+              <div>
+                <div class="metric-value font-aviation" id="statTotalBookings">0</div>
+                <div class="metric-label">Total Reservations</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon emerald">
+                <i class="fa-solid fa-plane-circle-check"></i>
+              </div>
+              <div>
+                <div class="metric-value font-aviation" id="statUpcomingTrips">0</div>
+                <div class="metric-label">Upcoming Flights</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon gold">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <div class="metric-value font-aviation" id="statSkyMiles">0 pts</div>
+                <div class="metric-label">SkyMiles Points</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon navy">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+              <div>
+                <div class="metric-value font-aviation" id="statCompletedTrips">0</div>
+                <div class="metric-label">Completed Trips</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Flight Highlight Card -->
+          <div style="margin-bottom: 2.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="font-size:1.25rem; color:var(--primary-navy);">
+                <i class="fa-solid fa-plane-departure text-sky"></i> Upcoming Flight
+              </h3>
+              <a href="my-bookings.html" style="font-size:0.85rem; font-weight:700;">View All</a>
+            </div>
+            <div id="upcomingTripHighlight">
+              <!-- Rendered by dashboard.js -->
+            </div>
+          </div>
+
+          <!-- Recent Bookings Table Card -->
+          <div class="data-table-card">
+            <div class="table-header">
+              <h3 style="font-size:1.15rem; color:var(--primary-navy);">
+                <i class="fa-solid fa-clock-rotate-left text-sky"></i> Recent Booking History
+              </h3>
+              <a href="my-bookings.html" class="btn btn-secondary btn-sm">Full History</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Reference (PNR)</th>
+                    <th>Route & Flight</th>
+                    <th>Travel Date</th>
+                    <th>Passengers</th>
+                    <th>Total Fare</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBookingsTableBody">
+                  <!-- Injected via dashboard.js from GET /api/bookings/my -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <div>&copy; 2026 SkyWings Flight Reservation System. Connected to GET /api/auth/profile.</div>
+      <div><a href="index.html">Back to Home</a></div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+## Quick setup (Windows / VS Code)
+
+1. Extract this ZIP.
+2. Open the extracted `Flight_Reservation_System_Backend_Package` folder in VS Code.
+3. Open `.env` and replace the MongoDB placeholders with your Atlas database username, URL-encoded password, and cluster hostname. Do not share this file.
+4. Replace `JWT_SECRET` with a long random secret. Keep `.env` private.
+5. In the terminal, run `npm install` (or `npm ci`), then `npm run dev`.
+6. Confirm the terminal reports MongoDB connected and the server is running on port 5000.
+7. In Postman, import `Flight_Reservation_System_Postman_Collection.json` and send `GET http://localhost:5000/api/health`.
+
+### Important
+- `.env` is included as a ready-to-fill template; it does **not** contain your private Atlas password because that credential is not available to me.
+- Never upload `.env` to GitHub or send it in screenshots. `.gitignore` should exclude it.
+- The API routes are mounted in `server.js` under `/api/auth`, `/api/flights`, `/api/bookings`, `/api/payments`, and `/api/reviews`.
